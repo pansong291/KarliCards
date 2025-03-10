@@ -4,6 +4,7 @@ namespace CardLib;
 /// 表示一副完整的 52 张扑克牌。
 /// </summary>
 public class Deck: ICloneable {
+    public event EventHandler LastCardDown;
     private Cards cards = new Cards();
 
     public Deck() {
@@ -46,8 +47,10 @@ public class Deck: ICloneable {
     }
 
     public Card GetCard(int cardNum) {
-        if (cardNum >= 0 && cardNum <= 51)
+        if (cardNum >= 0 && cardNum <= 51) {
+            if (cardNum == 51) LastCardDown?.Invoke(this, EventArgs.Empty);
             return cards[cardNum];
+        }
         throw new CardOutOfRangeException(cards.Clone() as Cards);
     }
 
