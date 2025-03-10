@@ -2,7 +2,7 @@ using System.Collections;
 
 namespace CardLib;
 
-public class Cards: CollectionBase {
+public class Cards: CollectionBase, ICloneable {
     public void Add(Card newCard) {
         List.Add(newCard);
     }
@@ -36,4 +36,12 @@ public class Cards: CollectionBase {
     /// 此方法调用集合所对应 ArrayList 的 Contains() 方法，可通过 InnerList 属性访问该 ArrayList。
     /// </summary>
     public bool Contains(Card card) => InnerList.Contains(card);
+
+    public object Clone() {
+        Cards newCards = new Cards();
+        foreach (Card sourceCard in List) {
+            newCards.Add((Card) sourceCard.Clone());
+        }
+        return newCards;
+    }
 }

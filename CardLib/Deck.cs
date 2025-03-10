@@ -3,7 +3,7 @@ namespace CardLib;
 /// <summary>
 /// 表示一副完整的 52 张扑克牌。
 /// </summary>
-public class Deck {
+public class Deck:ICloneable {
     private Cards cards = new Cards();
 
     public Deck() {
@@ -12,6 +12,10 @@ public class Deck {
                 cards.Add(new Card((Suit) suitVal, (Rank) rankVal));
             }
         }
+    }
+
+    private Deck(Cards newCards) {
+        cards = newCards;
     }
 
     public Card GetCard(int cardNum) {
@@ -38,5 +42,10 @@ public class Deck {
             newDeck.Add(cards[sourceCard]);
         }
         newDeck.CopyTo(cards);
+    }
+
+    public object Clone() {
+        Deck newDeck = new Deck(cards.Clone() as Cards);
+        return newDeck;
     }
 }
