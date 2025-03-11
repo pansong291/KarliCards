@@ -19,6 +19,7 @@ public partial class Options: Window {
             }
         }
 
+        DataContext = _gameOptions;
         InitializeComponent();
     }
 
@@ -32,5 +33,19 @@ public partial class Options: Window {
 
     private void CheatingAIRadioButton_OnChecked(object sender, RoutedEventArgs e) {
         _gameOptions.ComputerSkill = ComputerSkillLevel.Cheats;
+    }
+
+    private void OkButton_OnClick(object sender, RoutedEventArgs e) {
+        using (var stream = File.Open("GameOptions.xml", FileMode.Create)) {
+            var serializer = new XmlSerializer(typeof(GameOptions));
+            serializer.Serialize(stream, _gameOptions);
+        }
+
+        Close();
+    }
+
+    private void CancelButton_OnClick(object sender, RoutedEventArgs e) {
+        _gameOptions = null;
+        Close();
     }
 }
