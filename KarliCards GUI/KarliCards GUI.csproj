@@ -14,6 +14,18 @@
         <Resource Include="Images\Banner.png"/>
         <None Remove="Images\base_floppydisk_32.png" />
         <Resource Include="Images\base_floppydisk_32.png" />
+        <None Remove="Images\Clubs.png" />
+        <Resource Include="Images\Clubs.png" />
+        <None Remove="Images\Diamonds.png" />
+        <Resource Include="Images\Diamonds.png" />
+        <None Remove="Images\Hearts.png" />
+        <Resource Include="Images\Hearts.png" />
+        <None Remove="Images\Spades.png" />
+        <Resource Include="Images\Spades.png" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\CardLib\CardLib.csproj" />
     </ItemGroup>
 
 </Project>
