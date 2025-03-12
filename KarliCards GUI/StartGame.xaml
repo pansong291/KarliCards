@@ -1,0 +1,40 @@
+<Window x:Class="KarliCards_GUI.StartGame"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:local="clr-namespace:KarliCards_GUI"
+        mc:Ignorable="d"
+        Title="Start New Game" Height="345" Width="445" ResizeMode="NoResize"
+        d:DataContext="{d:DesignInstance Type=local:GameOptions}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="58" />
+            <RowDefinition Height="20" />
+            <RowDefinition />
+            <RowDefinition Height="42" />
+        </Grid.RowDefinitions>
+        <Canvas Grid.Row="0" Background="#c40d42">
+            <Image Height="56" Canvas.Left="0" Canvas.Top="0" Stretch="UniformToFill" Source="/Images/Banner.png" />
+            <Label Canvas.Right="10" Canvas.Top="13" Foreground="#fff7efef" FontFamily="Times New Roman" FontSize="24">New Game</Label>
+        </Canvas>
+        <Canvas Grid.Row="1" Background="Black"/>
+        <StackPanel Grid.Row="3" Orientation="Horizontal" FlowDirection="RightToLeft">
+            <Button Height="22" Width="75" Margin="10,0,0,0" Name="cancelButton" Click="CancelButton_OnClick">
+                _Cancel
+            </Button>
+            <Button Height="22" Width="75" Margin="10,0,0,0" Name="okButton" IsEnabled="False" Click="OkButton_OnClick">
+                _OK
+            </Button>
+        </StackPanel>
+        <Label Content="Players" HorizontalAlignment="Left" Margin="10,5,0,0" Grid.Row="2" VerticalAlignment="Top" />
+        <Label Content="New Player" HorizontalAlignment="Left" Margin="252,0,0,0" Grid.Row="2" VerticalAlignment="Top" />
+        <ListBox x:Name="playerNamesListBox" HorizontalAlignment="Left" Height="155" Margin="10,31,0,0" Grid.Row="2"
+                 VerticalAlignment="Top" Width="227" ItemsSource="{Binding Path=PlayerNames}"
+                 SelectionChanged="PlayerNamesListBox_OnSelectionChanged" />
+        <TextBox x:Name="newPlayerTextBox" HorizontalAlignment="Left" Height="23" Margin="252,31,0,0" Grid.Row="2"
+                 TextWrapping="Wrap" VerticalAlignment="Top" Width="166" />
+        <Button x:Name="addNewPlayerButton" Click="AddNewPlayerButton_OnClick" Content="Add" HorizontalAlignment="Left" Margin="354,59,0,0" Grid.Row="2"
+                VerticalAlignment="Top" Width="64" />
+    </Grid>
+</Window>
