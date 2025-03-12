@@ -7,6 +7,9 @@
         mc:Ignorable="d"
         Title="Options" Height="345" Width="434" ResizeMode="NoResize"
         d:DataContext="{d:DesignInstance Type=local:GameOptions}">
+    <Window.Resources>
+        <local:InverseBoolConverter x:Key="inverseBool" />
+    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="58" />
@@ -36,7 +39,7 @@
                         <!-- 静态绑定到外部对象 -->
                         <ComboBox HorizontalAlignment="Left" VerticalAlignment="Top" Margin="196,58,0,0" Width="86"
                                   Name="numberOfPlayersComboBox"
-                                  IsEnabled="{Binding ElementName=playAgainstComputerCheck, Path=IsChecked}"
+                                  IsEnabled="{Binding ElementName=playAgainstComputerCheck, Path=IsChecked, Converter={StaticResource inverseBool}}"
                                   ItemsSource="{Binding Source={StaticResource numberOfPlayersData}}"
                                   SelectedValue="{Binding Path=NumberOfPlayers}"/>
                     </Grid>
