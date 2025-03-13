@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using System.Xml.Serialization;
+using CardLib;
 
 namespace KarliCards_GUI;
 

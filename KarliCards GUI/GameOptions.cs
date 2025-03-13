@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using CardLib;
 
 namespace KarliCards_GUI;
 
@@ -55,11 +56,4 @@ public class GameOptions: INotifyPropertyChanged {
         _playerNames.Add(playerName);
         OnPropertyChanged(nameof(PlayerNames));
     }
-}
-
-[Serializable]
-public enum ComputerSkillLevel {
-    Dumb,
-    Good,
-    Cheats
 }
