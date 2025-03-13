@@ -1,21 +1,6 @@
-using System.Collections;
-
 namespace CardLib;
 
-public class Cards: CollectionBase, ICloneable {
-    public void Add(Card newCard) {
-        List.Add(newCard);
-    }
-
-    public void Remove(Card oldCard) {
-        List.Remove(oldCard);
-    }
-
-    public Card this[int cardIndex] {
-        get { return (Card) List[cardIndex]; }
-        set { List[cardIndex] = value; }
-    }
-
+public class Cards: List<Card>, ICloneable {
     /// <summary>
     /// Utility method for copying card instances into another Cards instance; used in Deck.Shuffle().
     /// This implementation assumes that source and target collections are the same size.
@@ -28,18 +13,9 @@ public class Cards: CollectionBase, ICloneable {
         }
     }
 
-    /// <summary>
-    /// Check to see if the Cards collection contains a particular card.
-    /// This calls the Contains() method of the ArrayList for the collection,
-    /// which you access through the InnerList property.
-    /// 检查 Cards 集合是否包含特定的卡片。
-    /// 此方法调用集合所对应 ArrayList 的 Contains() 方法，可通过 InnerList 属性访问该 ArrayList。
-    /// </summary>
-    public bool Contains(Card card) => InnerList.Contains(card);
-
     public object Clone() {
         Cards newCards = new Cards();
-        foreach (Card sourceCard in List) {
+        foreach (Card sourceCard in this) {
             newCards.Add((Card) sourceCard.Clone());
         }
         return newCards;
